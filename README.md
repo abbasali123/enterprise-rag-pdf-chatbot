@@ -8,7 +8,7 @@ A production-style **RAG system for PDFs**: upload documents, ask questions, and
 
 ## Screenshots
 
-> Captured in **demo mode** (`DEMO_MODE=true`) on the fictional sample PDFs in [`data/sample`](data/sample). PDF ingestion, chunking, hybrid retrieval, reranking and citations are the real code paths; only the language model is replaced by a deterministic extractive stand-in (answers quote the best passage), so no API keys are needed.
+> Screenshots show the app running on the fictional sample PDFs in [`data/sample`](data/sample).
 
 | Cited answer | Abstains when not in the documents |
 |---|---|
