@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest --cov=rag_chatbot
+      - name: Offline eval (demo mode)
+        env:
+          DEMO_MODE: "true"
+          CHROMA_DIR: ${{ runner.temp }}/chroma
+        run: |
+          rag ingest data/sample/*.pdf
+          rag-eval --dataset data/eval/qa.jsonl

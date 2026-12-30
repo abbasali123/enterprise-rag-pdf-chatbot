@@ -1,0 +1,25 @@
+# UI (Streamlit) and API (FastAPI) are two independent entry points over the same service layer.
+# Each gets its own volume: Chroma's local store must not be shared by two processes.
+services:
+  ui:
+    build: .
+    ports: ["8501:8501"]
+    env_file: .env
+    volumes: ["ui_data:/app/data/chroma"]
+    restart: unless-stopped
+
+  api:
+    build: .
+    profiles: ["api"]
+    command: ["uvicorn", "rag_chatbot.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["8000:8000"]
+    env_file: .env
+    volumes: ["api_data:/app/data/chroma"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+    restart: unless-stopped
+
+volumes:
+  ui_data:
+  api_data:
