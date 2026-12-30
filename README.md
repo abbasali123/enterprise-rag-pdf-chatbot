@@ -137,7 +137,6 @@ Dataset format ([`data/eval/qa.jsonl`](data/eval/qa.jsonl)): question, expected 
 | Abstention accuracy | answers answerable questions, refuses unanswerable ones |
 | Grounded answers | share of answers the verifier judged fully supported |
 
-In **demo mode** (lexical stand-in reranker) the sample set scores 100% Hit@k and 11/12 on abstention; the one known miss ("cryptocurrency payments") shares the word "payment" with an unrelated passage, exactly the kind of case a real LLM reranker handles. Run `make eval` with real keys to measure your own model and documents.
 
 ## Configuration
 
