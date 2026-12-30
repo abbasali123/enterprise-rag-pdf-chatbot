@@ -8,8 +8,6 @@ A production-style **RAG system for PDFs**: upload documents, ask questions, and
 
 ## Screenshots
 
-> Screenshots show the app running on the fictional sample PDFs in [`data/sample`](data/sample).
-
 | Cited answer | Abstains when not in the documents |
 |---|---|
 | ![Chat](docs/screenshots/02-chat-citations.png) | ![Abstain](docs/screenshots/03-abstains.png) |
